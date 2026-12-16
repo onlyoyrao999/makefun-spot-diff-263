@@ -22,6 +22,21 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Twin Gardens preflight (authored for this entry): refuse to package a
+// half-built spot-the-difference bundle instead of handing in a broken one.
+const entryPage = join(here, 'game', 'index.html');
+if (!existsSync(entryPage)) {
+  throw new Error('Twin Gardens: game/index.html is absent, so there is no playable page to submit');
+}
+const shotNames = existsSync(join(here, 'screenshots'))
+  ? readdirSync(join(here, 'screenshots')).filter((name) => /\.(png|jpe?g)$/i.test(name)).sort()
+  : [];
+if (shotNames.length < 3) {
+  throw new Error(`Twin Gardens: expected at least 3 screenshots, found ${shotNames.length} (${shotNames.join(', ') || 'none'})`);
+}
+const sceneScripts = readdirSync(join(here, 'game', 'src')).filter((name) => name.endsWith('.js'));
+console.log(`Twin Gardens preflight ok: entry page present, ${sceneScripts.length} scene scripts, ${shotNames.length} screenshots (${shotNames[0]} is the cover)`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
