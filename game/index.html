@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Gardens — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header id="masthead">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Gardens</h1>
+        <p>Spot the difference &middot; three hand-drawn scenes</p>
+      </div>
+    </div>
+    <nav id="scene-tabs" aria-label="Scenes"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card counter-card">
+      <span class="hud-label">Differences left</span>
+      <strong id="remaining">8</strong>
+      <span id="found-dots" aria-hidden="true"></span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <strong id="clock">3:00</strong>
+      <span id="time-bar"><i id="time-fill"></i></span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+      <span id="combo" class="hud-note">Find one to start a streak</span>
+    </div>
+    <div class="hud-actions">
+      <label class="difficulty">Pace
+        <select id="difficulty">
+          <option value="cozy">Cozy</option>
+          <option value="sharp" selected>Sharp</option>
+          <option value="eagle">Eagle eye</option>
+        </select>
+      </label>
+      <button id="hint" type="button">Hint <kbd>H</kbd></button>
+      <button id="restart" type="button">Restart <kbd>R</kbd></button>
+    </div>
+  </section>
+
+  <p id="message" role="status" aria-live="polite">Click a spot that differs between the two pictures — on either panel.</p>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">Original</span><span class="scene-name"></span></figcaption>
+      <div class="canvas-wrap"><canvas id="canvas-left" width="560" height="420" aria-label="Original picture. Click where it differs from the twin."></canvas></div>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag twin">Twin</span><span class="scene-name"></span></figcaption>
+      <div class="canvas-wrap"><canvas id="canvas-right" width="560" height="420" aria-label="Twin picture. Click where it differs from the original."></canvas></div>
+    </figure>
+  </section>
+
+  <footer id="help">
+    <span><kbd>Mouse</kbd> click either picture</span>
+    <span><kbd>&larr;&uarr;&darr;&rarr;</kbd> move the magnifier</span>
+    <span><kbd>Enter</kbd> mark</span>
+    <span><kbd>H</kbd> hint (&minus;40 pts)</span>
+    <span><kbd>N</kbd> next scene</span>
+    <span class="help-note">Wrong clicks cost 5 seconds. Fast finds build your streak.</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <p id="overlay-kicker">Scene complete</p>
+      <h2 id="overlay-title">Every difference found!</h2>
+      <p id="overlay-body"></p>
+      <div id="overlay-stats"></div>
+      <button id="overlay-next" type="button">Next scene</button>
+      <button id="overlay-again" type="button" class="ghost">Play this scene again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
